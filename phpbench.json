@@ -1,13 +1,13 @@
 {
     "$schema":"./vendor/phpbench/phpbench/phpbench.schema.json",
     "runner.bootstrap": "vendor/autoload.php",
-    "runner.file_pattern": "*Bench2025.php",
+    "runner.file_pattern": "*Bench2026.php",
 
     "report.outputs": {
         "build-artifact": {
             "renderer": "html",
             "path": "docs/benchmark.html",
-            "title": "Advent of Code 2024 Benchmarks"
+            "title": "Advent of Code 2026 Benchmarks"
         }
     }
 }
