@@ -36,8 +36,8 @@ class Solution extends AbstractSolution
 
         return new SolutionResult(
             1,
-            new UnitResult("The 1st answer is %s", [$productBest]),
-            new UnitResult('The 2nd answer is %s', [$productLeast])
+            new UnitResult("Product of the three most common %s", [$productBest]),
+            new UnitResult('Product of the least common %s', [$productLeast])
         );
     }
 
