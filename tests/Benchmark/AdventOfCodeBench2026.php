@@ -33,4 +33,14 @@ class AdventOfCodeBench2026
             ->solve(file_get_contents($this->getInputFilename(2026, 2)));
     }
 
+
+    /**
+     * @Revs(1)
+     */
+    public function benchDay03(): void
+    {
+        (new \Bizbozo\AdventOfCode\Year2026\Day03\Solution)
+            ->solve(file_get_contents($this->getInputFilename(2026, 3)));
+    }
+
 }

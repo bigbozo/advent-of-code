@@ -22,8 +22,8 @@ class Solution extends AbstractSolution
 
         return new SolutionResult(
             3,
-            new UnitResult("The 1st answer is %s", [$result1]),
-            new UnitResult('The 2nd answer is %s',[$result2])
+            new UnitResult("The map contains %s squares", [$result1]),
+            new UnitResult('The map contains %s squares',[$result2])
         );
     }
 }

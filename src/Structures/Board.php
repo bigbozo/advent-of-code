@@ -13,15 +13,11 @@ class Board
 
     public function __construct($stream)
     {
-        $this->board = array_map(
-            function ($line) {
-                return array_map(
-                    fn($char) => ['tile' => $char],
-                    str_split($line)
-                );
-            },
-            array_filter(explode(PHP_EOL, $stream), 'trim')
-        );
+        $this->board = explode(PHP_EOL, $stream)
+                |> (fn($x) => array_filter($x, 'trim'))
+                |> (fn($x) => array_map(function ($line) {
+                    return array_map(fn($char) => ['tile' => $char], str_split($line));
+                }, $x));
         $this->width = count($this->board[0]);
         $this->height = count($this->board);
         for ($x = 0; $x < $this->width; $x++) {
@@ -43,6 +39,11 @@ class Board
     public function get(int $x, int $y): ?array
     {
         return $this->board[$y][$x] ?? null;
+    }
+
+    public function getTile(int $x, int $y): mixed
+    {
+        return $this->board[$y][$x]['tile'] ?? null;
     }
 
     public function set(int $x, int $y, array $value): void
@@ -95,14 +96,14 @@ class Board
     public function findNeighbours(array $position): array
     {
         $dirs = [
-            'r'=>[1, 0],
-            'b'=>[0, 1],
-            'l'=>[-1, 0],
-            't'=>[0, -1]
+            'r' => [1, 0],
+            'b' => [0, 1],
+            'l' => [-1, 0],
+            't' => [0, -1]
         ];
 
         $cells = [];
-        foreach ($dirs as $label=>$dir) {
+        foreach ($dirs as $label => $dir) {
             if ($cell = $this->get($position[0] + $dir[0], $position[1] + $dir[1])) {
 
                 $cells[$label] = $cell;
