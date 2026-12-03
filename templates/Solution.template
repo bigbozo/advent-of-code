@@ -2,12 +2,12 @@
 
 namespace Bizbozo\AdventOfCode\Year###YEAR###\Day###DAY###;
 
-use Bizbozo\AdventOfCode\Solutions\SolutionResult;
+use Bizbozo\AdventOfCode\Solutions\AbstractSolution;
 use Bizbozo\AdventOfCode\Solutions\SolutionResult;
 use Bizbozo\AdventOfCode\Solutions\UnitResult;
 use Override;
 
-class Solution extends AbstractSolutionv
+class Solution extends AbstractSolution
 {
 
     private function parseData(string $stream)
@@ -20,7 +20,7 @@ class Solution extends AbstractSolutionv
         return "Day ###day### - ";
     }
 
-    #[Override] public function solve(string $inputStream, ?string $inputStream2 = null): SolutionResult
+    #[Override] public function solve(string $inputStream, ?string $inputStream2 = null, ?bool $isTest = true): SolutionResult
     {
 
         $data = static::parseData($inputStream);
